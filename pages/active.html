@@ -18,6 +18,13 @@
 
   <main class="app-content container-xxl mt-4">
 
+    <div class="page-header">
+      <div class="page-header-main">
+        <div class="page-header-caption">Pantau status kendaraan yang sedang terparkir</div>
+        <h1 class="title-h1 page-header-title">Parkiran Aktif</h1>
+      </div>
+    </div>
+
     <!-- State Kosong / Belum Ada Parkir Aktif -->
     <div id="active-parking-empty" class="d-none text-center py-5">
       <div class="card-simpark p-5 mx-auto" style="max-width: 540px;">
@@ -38,7 +45,7 @@
       <div class="card-simpark mb-4" style="background-color: var(--action-soft); border: 1px solid var(--border-focus);">
         <div class="row align-items-center g-3">
           <div class="col-lg-7">
-            <h1 class="title-h1 mb-1" id="active-zone-title" style="font-size: 28px;">Kendaraan tercatat di Zona A</h1>
+            <h2 class="title-h2 mb-1" id="active-zone-title">Kendaraan tercatat di Zona A</h2>
             <div class="text-caption" id="active-zone-caption">Masuk 10:12 · diverifikasi petugas · tiket TKT-001 sudah terpakai</div>
           </div>
           <div class="col-lg-5">
@@ -92,12 +99,7 @@
             </div>
 
             <div>
-              <button class="btn-simpark-primary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#exitSuccessModal">Keluar Parkir</button>
-              <simpark-alert
-                tone="info"
-                title="Verifikasi Keluar"
-                body="Petugas gerbang akan memverifikasi saat meninggalkan zona.">
-              </simpark-alert>
+              <button class="btn-simpark-primary w-100" data-bs-toggle="modal" data-bs-target="#exitSuccessModal">Keluar Parkir</button>
             </div>
           </div>
         </div>
@@ -111,7 +113,7 @@
         <div class="modal-body p-4">
           <div class="modal-status-icon success"><i class="bi bi-check-circle"></i></div>
           <h2 class="title-h2 mb-2">Parkir selesai</h2>
-          <p class="text-caption mb-3">Kendaraan keluar terverifikasi petugas. Transaksi ditutup.</p>
+          <p class="text-caption mb-3">Transaksi parkir telah selesai.</p>
 
           <div class="card-simpark p-3 mb-3 bg-light border-0 text-start">
             <div class="d-flex justify-content-between py-1">

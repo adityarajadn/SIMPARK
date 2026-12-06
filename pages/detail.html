@@ -18,14 +18,16 @@
 
   <main class="app-content container-xxl mt-4">
 
-    <div class="mb-4">
-      <div class="text-caption mb-1">
-        <a href="../index.html" class="text-decoration-none text-muted">Beranda</a> /
-        <a href="explore.html" class="text-decoration-none text-muted">Cari Parkir</a> /
-        <span class="text-dark fw-medium">Detail Zona</span>
+    <div class="page-header">
+      <div class="page-header-main">
+        <div class="page-header-caption">
+          <a href="../index.html" class="text-decoration-none text-muted">Beranda</a> /
+          <a href="explore.html" class="text-decoration-none text-muted">Cari Parkir</a> /
+          <span class="text-dark fw-medium">Detail Zona</span>
+        </div>
+        <h1 class="title-h1 page-header-title zone-detail-name">Zona A — Parkir Teknik Utara</h1>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-3">
-        <h1 class="title-h1 mb-0 zone-detail-name">Zona A — Parkir Teknik Utara</h1>
+      <div class="page-header-actions">
         <span class="fw-bold text-dark zone-detail-badge fs-5">45/100 slot</span>
         <span class="badge-simpark d-none" id="zone-detail-recommendation-badge" style="background-color: var(--action-soft); color: var(--text-link);">Rekomendasi</span>
       </div>
@@ -70,12 +72,6 @@
             <h2 class="title-h2 mb-0" style="color: var(--action-primary);" id="zone-detail-total-time">8 menit</h2>
           </div>
         </div>
-
-        <simpark-alert
-          tone="info"
-          title="Tiket bukan reservasi slot"
-          body="Slot berkurang hanya setelah scan masuk valid.">
-        </simpark-alert>
       </div>
 
       <div class="col-lg-5">
@@ -102,17 +98,9 @@
             </div>
           </div>
 
-          <div>
-            <div class="d-grid gap-2 mb-3">
-              <button class="btn-simpark-primary w-100" data-bs-toggle="modal" data-bs-target="#confirmTicketModal">Buat Tiket Masuk</button>
-              <a href="explore.html" class="btn-simpark-secondary w-100">Kembali Cari Zona Lain</a>
-            </div>
-
-            <simpark-alert
-              tone="warning"
-              title="Masa Berlaku 10 Menit"
-              body="Buat tiket saat sudah mendekati gerbang masuk kampus.">
-            </simpark-alert>
+          <div class="d-grid gap-2">
+            <button class="btn-simpark-primary w-100" data-bs-toggle="modal" data-bs-target="#confirmTicketModal">Buat Tiket Masuk</button>
+            <a href="explore.html" class="btn-simpark-secondary w-100">Kembali Cari Zona Lain</a>
           </div>
         </div>
       </div>
@@ -127,7 +115,7 @@
           <h2 class="title-h2 mb-2">Konfirmasi pembuatan tiket</h2>
           <p class="text-caption mb-3">Tiket parkir akan diterbitkan dan berlaku selama 10 menit.</p>
 
-          <div class="card-simpark p-3 mb-3 bg-light border-0 text-start">
+          <div class="card-simpark p-3 mb-4 bg-light border-0 text-start">
             <div class="d-flex justify-content-between py-1">
               <span class="text-caption">Gedung tujuan</span>
               <strong>Gedung F — FILKOM</strong>
@@ -141,13 +129,6 @@
               <strong>10 menit</strong>
             </div>
           </div>
-
-          <simpark-alert
-            class="d-block mb-4 text-start"
-            tone="info"
-            title="Tiket bukan reservasi slot"
-            body="Slot berkurang hanya setelah scan masuk valid.">
-          </simpark-alert>
 
           <div class="d-grid gap-2">
             <a href="ticket.html" class="btn-simpark-primary w-100" id="btn-create-ticket-confirm">Buat Tiket Sekarang</a>

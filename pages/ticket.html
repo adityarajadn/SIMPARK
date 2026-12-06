@@ -18,12 +18,14 @@
   <main class="app-content container-xxl mt-4">
     <div class="mx-auto" style="max-width: 960px;">
 
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <div class="text-caption mb-1">Beranda / Zona A / Tiket</div>
-          <h1 class="title-h1 mb-0">Tiket Parkir</h1>
+      <div class="page-header">
+        <div class="page-header-main">
+          <div class="page-header-caption">Beranda / Zona A / Tiket</div>
+          <h1 class="title-h1 page-header-title">Tiket Parkir</h1>
         </div>
-        <simpark-badge tone="success" label="Aktif · Belum Digunakan"></simpark-badge>
+        <div class="page-header-actions">
+          <simpark-badge tone="success" label="Aktif · Belum Digunakan"></simpark-badge>
+        </div>
       </div>
 
       <div class="row g-4">
@@ -39,7 +41,6 @@
               <div class="qr-wrap d-flex justify-content-center align-items-center" style="min-height: 180px;">
                 <div id="simpark-qrcode"></div>
               </div>
-              <div class="text-caption text-center mb-3">QR dinamis tergenerate otomatis via QRCode.js</div>
               <hr class="my-3">
               <div class="d-flex flex-column gap-2 text-caption">
                 <div class="d-flex justify-content-between">
@@ -64,10 +65,9 @@
           <div class="card-simpark">
             <div class="text-overline text-muted mb-1">SISA WAKTU TIKET</div>
             <h1 class="title-h1" id="ticket-countdown-timer" style="color: var(--action-primary); font-size: 42px;">09:42</h1>
-            <div class="progress my-3" style="height: 8px; border-radius: 99px; background: var(--surface-subtle);">
+            <div class="progress mt-3 mb-0" style="height: 8px; border-radius: 99px; background: var(--surface-subtle);">
               <div class="progress-bar" id="ticket-progress-bar" style="width: 95%; background-color: var(--action-primary);"></div>
             </div>
-            <div class="text-caption">Tiket kedaluwarsa otomatis setelah 10 menit dan tidak berlaku hari berikutnya.</div>
           </div>
 
           <div class="card-simpark">
@@ -103,7 +103,7 @@
         <div class="modal-body p-4">
           <div class="modal-status-icon danger"><i class="bi bi-x-circle"></i></div>
           <h2 class="title-h2 mb-2">Scan masuk gagal</h2>
-          <p class="text-caption mb-3">Tiket TKT-001 sudah kedaluwarsa. Status tiket tidak berubah dan slot zona tidak terpengaruh.</p>
+          <p class="text-caption mb-3">Tiket TKT-001 sudah kedaluwarsa.</p>
 
           <div class="card-simpark p-3 mb-3 bg-light border-0 text-start">
             <div class="d-flex justify-content-between py-1">

@@ -18,12 +18,14 @@
 
   <main class="app-content container-xxl mt-4">
 
-    <div class="d-flex flex-wrap align-items-end justify-content-between mb-3 gap-3">
-      <div>
-        <div class="text-caption mb-1">Tujuan: Gedung F — FILKOM</div>
-        <h1 class="title-h1 mb-0">Cari Parkir</h1>
+    <div class="page-header">
+      <div class="page-header-main">
+        <div class="page-header-caption">Tujuan: Gedung F — FILKOM</div>
+        <h1 class="title-h1 page-header-title">Cari Parkir</h1>
       </div>
-      <div class="text-caption">Kapasitas diperbarui 1 menit lalu</div>
+      <div class="page-header-actions">
+        <div class="text-caption">Kapasitas diperbarui 1 menit lalu</div>
+      </div>
     </div>
 
     <div class="row align-items-center g-3 mb-4">
@@ -99,12 +101,6 @@
           queue="Tinggi"
           href="detail.html?zone=C">
         </simpark-zone-card>
-
-        <simpark-alert
-          tone="warning"
-          title="Tiket bukan reservasi slot"
-          body="Slot berkurang hanya setelah scan masuk valid.">
-        </simpark-alert>
       </div>
 
       <div class="col-lg-8">
