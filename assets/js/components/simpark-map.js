@@ -140,5 +140,123 @@ export class SimparkMap extends HTMLElement {
       }
     });
   }
+
+  showRouteToZone(zoneKey, userCoords, onRouteComputed, options) {
+    const self = this;
+    const opts = options || {};
+    const originLabel = opts.originLabel || 'Posisi Anda Sekarang';
+    const profile = opts.profile || 'driving';
+
+    function calculateHaversineMeters(coordA, coordB) {
+      const R = 6371000;
+      const toRad = function (deg) {
+        return deg * (Math.PI / 180);
+      };
+      const dLat = toRad(coordB[0] - coordA[0]);
+      const dLon = toRad(coordB[1] - coordA[1]);
+      const lat1 = toRad(coordA[0]);
+      const lat2 = toRad(coordB[0]);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1) * Math.cos(lat2) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function renderRoute() {
+      if (!self.leafletMap || !self.markerData) {
+        setTimeout(renderRoute, 120);
+        return;
+      }
+
+      const targetZone = self.markerData[zoneKey] || self.markerData.A;
+      const originCoords = userCoords || self.markerData.dest.coords;
+
+      self.leafletMap.eachLayer(function (layer) {
+        if (layer instanceof L.Marker || layer instanceof L.Polyline) {
+          self.leafletMap.removeLayer(layer);
+        }
+      });
+
+      const userIcon = L.divIcon({
+        className: 'simpark-custom-pin',
+        html: '<div style="background-color: #1763B1; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 6px rgba(23, 99, 177, 0.25);"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -12]
+      });
+
+      const userMarker = L.marker(originCoords, { icon: userIcon }).addTo(self.leafletMap);
+      userMarker.bindPopup('<b>' + originLabel + '</b>');
+
+      const destMarker = L.marker(targetZone.coords, {
+        icon: self.createMarkerIcon(targetZone.color, targetZone.label)
+      }).addTo(self.leafletMap);
+      destMarker.bindPopup('<b>Tujuan Parkir</b><br>' + targetZone.name);
+
+      // Fallback garis langsung sambil mencoba rute OSRM
+      const fallbackDistance = calculateHaversineMeters(originCoords, targetZone.coords);
+      const fallbackSpeedMetersPerMin = profile === 'driving' ? 350 : 75;
+      const fallbackMinutes = Math.max(1, Math.round(fallbackDistance / fallbackSpeedMetersPerMin));
+
+      let activeRouteLayer = L.polyline([originCoords, targetZone.coords], {
+        color: '#1763B1',
+        weight: 4,
+        opacity: 0.85,
+        dashArray: '8, 8'
+      }).addTo(self.leafletMap);
+
+      self.leafletMap.fitBounds(activeRouteLayer.getBounds(), { padding: [44, 44] });
+
+      if (typeof onRouteComputed === 'function') {
+        onRouteComputed({
+          distanceMeters: fallbackDistance,
+          durationMinutes: fallbackMinutes
+        });
+      }
+
+      const osrmUrl = 'https://router.project-osrm.org/route/v1/' + profile + '/' +
+        originCoords[1] + ',' + originCoords[0] + ';' +
+        targetZone.coords[1] + ',' + targetZone.coords[0] +
+        '?overview=full&geometries=geojson';
+
+      fetch(osrmUrl)
+        .then(function (res) {
+          if (!res.ok) throw new Error('OSRM failed');
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !data.routes || !data.routes.length) return;
+          const route = data.routes[0];
+          const latLngs = route.geometry.coordinates.map(function (pt) {
+            return [pt[1], pt[0]];
+          });
+
+          if (activeRouteLayer) {
+            self.leafletMap.removeLayer(activeRouteLayer);
+          }
+
+          activeRouteLayer = L.polyline(latLngs, {
+            color: '#1763B1',
+            weight: 5,
+            opacity: 0.9
+          }).addTo(self.leafletMap);
+
+          self.leafletMap.fitBounds(activeRouteLayer.getBounds(), { padding: [44, 44] });
+
+          if (typeof onRouteComputed === 'function') {
+            onRouteComputed({
+              distanceMeters: Math.round(route.distance),
+              durationMinutes: Math.max(1, Math.round(route.duration / 60))
+            });
+          }
+        })
+        .catch(function () {
+          // Tetap gunakan rute fallback
+        });
+    }
+
+    renderRoute();
+  }
 }
 customElements.define('simpark-map', SimparkMap);

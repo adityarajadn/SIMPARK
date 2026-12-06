@@ -40,4 +40,14 @@ export function initZoneDetail() {
   if (confirmBtn) {
     confirmBtn.href = `ticket.html?zone=${zoneKey}`;
   }
+
+  // Tampilkan rute dari Masjid Al Hidayah, Jl. Bandung menuju zona parkir terpilih
+  const detailMap = document.getElementById('zone-detail-map');
+  if (detailMap && detailMap.showRouteToZone) {
+    const masjidAlHidayahCoords = [-7.9598, 112.6214];
+    detailMap.showRouteToZone(zoneKey, masjidAlHidayahCoords, null, {
+      originLabel: 'Masjid Al Hidayah, Jl. Bandung',
+      profile: 'driving'
+    });
+  }
 }
